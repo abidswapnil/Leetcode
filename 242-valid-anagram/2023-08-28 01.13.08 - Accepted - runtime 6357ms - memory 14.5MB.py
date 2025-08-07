@@ -1,0 +1,12 @@
+class Solution(object):
+  def isAnagram(self, s, t):
+    if len(s) != len(t):
+      return False
+
+    res = [x for x in s if x in t and s.count(x) == t.count(x)]
+    if len(res) == len(s):
+      return True
+    return False
+
+s = Solution()
+print(s.isAnagram(s = "anagram", t = "nagaram"))

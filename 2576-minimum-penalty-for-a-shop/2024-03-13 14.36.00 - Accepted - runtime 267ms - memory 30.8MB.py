@@ -1,0 +1,13 @@
+class Solution:
+    def bestClosingTime(self, customers: str) -> int:
+      penalty = 0
+      res = [(penalty, 0)]
+      
+      for i in range(1, len(customers)+1):
+        if customers[i-1] == 'Y': penalty -= 1
+        elif customers[i-1] == 'N': penalty += 1
+        res += [(penalty, i)]
+      
+      res.sort()
+      
+      return res[0][1]
